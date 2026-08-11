@@ -20,6 +20,8 @@ public class Stock {
     private long shrinkage;
     private long minimumUnits;
     private long maximumUnits;
+    @Version
+    private long version;
     @OneToMany(mappedBy = "stock", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<StockHistory> stockHistories = new ArrayList<>();
 

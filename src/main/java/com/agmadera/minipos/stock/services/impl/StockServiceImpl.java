@@ -29,8 +29,8 @@ public class StockServiceImpl implements StockService {
     private final StockTransferValidator stockTransferValidator;
 
 
-    @Transactional
-    public Stock executeMovement(UUID stockId, StockMovement movement, long quantity) {
+    //@Transactional
+    private Stock executeMovement(UUID stockId, StockMovement movement, long quantity) {
         Stock stock = getStock(stockId);
         StockMovementStrategy strategy = strategies.get(movement);
         if (strategy == null) {
